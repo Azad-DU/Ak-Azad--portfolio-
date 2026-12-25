@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        document.documentElement.dataset.theme = savedScheme;
+      }
+    } catch (_) {}
+  </script>
+
+  <title>Ak Azad — Digital Growth Strategist, Designer &amp; Builder</title>
+  <meta
+    name="description"
+    content="Portfolio of Ak Azad — Dhaka-based digital growth strategist, frontend &amp; mobile builder, and visual designer. Creator of Pathshala, an offline Bengali classic library."
+  />
+  <meta property="og:title" content="Ak Azad — Digital Growth Strategist, Designer &amp; Builder" />
+  <meta
+    property="og:description"
+    content="Strategy, craft, and code for brands that endure. Explore engineering projects, growth case studies, and interactive data stories."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23151c18'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='34' fill='%23f6f3ec'%3EA%3C/text%3E%3Ccircle cx='49' cy='46' r='4.5' fill='%23e27247'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Ak Azad home">
+        <span>Ak Azad</span><span class="brand-dot" aria-hidden="true">.</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#growth" class="nav-link">Growth Lab</a>
+        <a href="#capabilities" class="nav-link">Capabilities</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="icon-btn theme-toggle"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+        >
+          <span class="sr-only" id="theme-toggle-text">Switch color theme</span>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.5" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn-primary btn-sm magnetic" id="header-hire-btn">
+          Let&rsquo;s talk
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-controls="nav-drawer"
+          aria-expanded="false"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog class="nav-drawer" id="nav-drawer" closedby="any" aria-label="Mobile navigation">
+    <div>
+      <div class="drawer-header">
+        <span class="brand">Ak Azad<span class="brand-dot" aria-hidden="true">.</span></span>
+        <button type="button" class="icon-btn" id="drawer-close" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <nav class="drawer-links" aria-label="Mobile menu links">
+        <a href="#work">Selected Work</a>
+        <a href="#growth">Growth Lab</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#about">About &amp; Honors</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <p class="mono" style="font-size: 0.72rem; color: var(--ink-subtle); margin: 0;">
+      Dhaka, Bangladesh &mdash; University of Dhaka
+    </p>
+  </dialog>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero" id="top" aria-label="Introduction">
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-content">
+        <div class="hero-meta-row hero-reveal" style="--delay: 40ms;">
+          <span class="eyebrow">Dhaka, Bangladesh &nbsp;/&nbsp; Growth, Design &amp; Engineering</span>
+          <button
+            type="button"
+            class="motion-toggle"
+            id="motion-toggle"
+            aria-label="Pause background animation"
+          >
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" id="motion-icon">
+              <rect x="2" y="1.5" width="3" height="9" rx="0.8" />
+              <rect x="7" y="1.5" width="3" height="9" rx="0.8" />
+            </svg>
+            <span id="motion-label">Pause motion</span>
+          </button>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="hero-line hero-reveal" style="--delay: 110ms;">Strategy, craft</span>
+          <span class="hero-line hero-reveal" style="--delay: 200ms;">
+            &amp; <span class="serif-italic">kinetic</span> code
+          </span>
+          <span class="hero-line hero-reveal" style="--delay: 290ms;">for brands that endure.</span>
+        </h1>
+
+        <div class="hero-bottom-grid hero-reveal" style="--delay: 380ms;">
+          <p class="hero-lead">
+            I&rsquo;m <strong>Ak Azad</strong> &mdash; a digital growth strategist, frontend &amp; mobile builder,
+            and Marketing scholar at the <strong>University of Dhaka</strong>. I turn sharp strategy and calm visual
+            systems into measurable audience growth and shipped software.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#work" class="btn btn-primary magnetic" id="hero-work-cta">
+              <span>Explore work</span>
+              <svg class="arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="#growth" class="btn btn-secondary" id="hero-growth-cta">
+              View growth lab
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="hero-metrics hero-reveal" style="--delay: 480ms;" aria-label="Selected impact highlights">
+          <div class="metric">
+            <span class="metric-value" data-count="297" data-suffix="">297</span>
+            <span class="metric-label">Offline books in Pathshala</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value" data-count="9278" data-suffix="">9,278</span>
+            <span class="metric-label">Chapters, poems &amp; essays</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value" data-count="18" data-suffix="K+">18K+</span>
+            <span class="metric-label">Subscribers scaled (4 mo)</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value" data-count="430" data-suffix="%">430%</span>
+            <span class="metric-label">Peak organic lift (3 mo)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section class="section" id="work" aria-labelledby="work-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">01 &mdash; Selected Work</span>
+            <h2 class="section-title" id="work-heading">
+              Built products &amp; <span class="serif-italic">growth</span> stories.
+            </h2>
+          </div>
+          <p class="section-intro">
+            From offline-first mobile reading apps shipped in TypeScript to organic channel growth campaigns
+            grounded in analytics and clear storytelling. Select any card to read the full breakdown.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" style="--reveal-delay: 80ms;">
+          <div class="filter-tabs" role="group" aria-label="Filter projects by discipline">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" id="filter-all">All work</button>
+            <button type="button" class="filter-btn" data-filter="engineering" aria-pressed="false" id="filter-engineering">Engineering</button>
+            <button type="button" class="filter-btn" data-filter="growth" aria-pressed="false" id="filter-growth">Growth &amp; SEO</button>
+            <button type="button" class="filter-btn" data-filter="concept" aria-pressed="false" id="filter-concept">UI &amp; Concept</button>
+          </div>
+          <span class="work-count" id="work-count">Showing 7 of 7 projects</span>
+        </div>
+
+        <div class="work-grid" id="work-grid">
+          <!-- Featured: Pathshala -->
+          <button
+            type="button"
+            class="work-card is-featured reveal"
+            data-category="engineering"
+            data-project-id="pathshala"
+            id="card-pathshala"
+            style="view-transition-name: card-pathshala;"
+          >
+            <div class="work-media">
+              <img
+                src="assets/project-pathshala.jpg"
+                alt="Minimalist smartphone resting on warm travertine stone beside a linen book displaying the Bengali typography reading interface for Pathshala"
+                width="1152"
+                height="864"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-category">Flagship Mobile App</span>
+                <span>2026 &middot; TypeScript / Expo</span>
+              </div>
+              <h3 class="work-title">
+                <span class="bn-text">পাঠশালা</span> &mdash; Pathshala
+              </h3>
+              <p class="work-desc">
+                An offline-first Bengali classic literary library and distraction-free reader built with Expo SDK 58
+                and React Native 0.88. Bundles 297 works across Tagore and Bibhutibhushan with Liquid Glass controls,
+                four eye-comfort paper themes, and two-tier Bengali Unicode search normalization.
+              </p>
+              <div class="work-outcome">
+                <span><strong>297 books</strong> &middot; 9,278 chapters offline</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Future-Tech -->
+          <button
+            type="button"
+            class="work-card reveal"
+            data-category="engineering"
+            data-project-id="future-tech"
+            id="card-future-tech"
+            style="view-transition-name: card-future-tech; --reveal-delay: 60ms;"
+          >
+            <div class="work-media">
+              <img
+                src="assets/project-future-tech.jpg"
+                alt="Brushed aluminum wireless audio speaker and anodized dark smart controller resting on a limestone plinth"
+                width="1152"
+                height="864"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-category">Web Engineering</span>
+                <span>2025 &middot; React 19 / Vite</span>
+              </div>
+              <h3 class="work-title">Future-Tech Storefront</h3>
+              <p class="work-desc">
+                A modern e-commerce web application crafted with React 19, TypeScript, Framer Motion, and clean
+                component routing &mdash; engineered for crisp product storytelling and responsive speed.
+              </p>
+              <div class="work-outcome">
+                <span><strong>React 19 + TS</strong> &middot; Motion-first UI</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Smart Futuristic E-Commerce -->
+          <button
+            type="button"
+            class="work-card reveal"
+            data-category="concept"
+            data-project-id="smart-ecom"
+            id="card-smart-ecom"
+            style="view-transition-name: card-smart-ecom; --reveal-delay: 120ms;"
+          >
+            <div class="work-media">
+              <img
+                src="assets/project-smart-ecom.jpg"
+                alt="Sculptural ceramic smart lamp glowing softly beside a smoked glass hub on an oak credenza"
+                width="1152"
+                height="864"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-category">UI &amp; Concept</span>
+                <span>2025 &middot; HTML / CSS / JS</span>
+              </div>
+              <h3 class="work-title">Smart Futuristic E-Commerce</h3>
+              <p class="work-desc">
+                Multi-page smart-living storefront prototype exploring voice-search states, 3D tilt previews,
+                intelligent bundle cart flows, and cohesive editorial design documentation.
+              </p>
+              <div class="work-outcome">
+                <span><strong>4-page flow</strong> &middot; Interactive catalog</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Accounting Learning Website -->
+          <button
+            type="button"
+            class="work-card reveal"
+            data-category="engineering"
+            data-project-id="accounting"
+            id="card-accounting"
+            style="view-transition-name: card-accounting;"
+          >
+            <div class="work-media">
+              <img
+                src="assets/project-accounting.jpg"
+                alt="Overhead flat-lay of a dot-grid ledger notebook, deep forest green fountain pen, brass ruler, and matte calculator"
+                width="1152"
+                height="864"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-category">Full-Stack Web</span>
+                <span>2025 &middot; HTML / JS / Flask</span>
+              </div>
+              <h3 class="work-title">Accounting Learning Hub</h3>
+              <p class="work-desc">
+                Interactive learning platform for mastering accounting fundamentals with structured topic guides,
+                user registration &amp; login flows, SQLite database seeding, and responsive study layouts.
+              </p>
+              <div class="work-outcome">
+                <span><strong>Live domain</strong> &middot; akazad.qzz.io</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Growth Case Study 1: Kazi Kitchen -->
+          <button
+            type="button"
+            class="work-card reveal"
+            data-category="growth"
+            data-project-id="kazi-kitchen"
+            id="card-kazi-kitchen"
+            style="view-transition-name: card-kazi-kitchen; --reveal-delay: 60ms;"
+          >
+            <div class="work-media">
+              <div class="work-editorial-graphic" data-tone="terracotta" aria-hidden="true">
+                <div>
+                  <span class="mono" style="font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);">YouTube Video SEO &middot; USA</span>
+                  <div class="graphic-kpi">2K &rarr; 18K</div>
+                  <div class="graphic-kpi-label">Organic subscribers in 4 months</div>
+                </div>
+                <svg class="graphic-sparkline" viewBox="0 0 360 92" fill="none">
+                  <path d="M0 80 C60 76, 110 66, 165 50 C225 32, 285 18, 360 8" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M0 80 C60 76, 110 66, 165 50 C225 32, 285 18, 360 8 L360 92 L0 92 Z" fill="var(--accent)" fill-opacity="0.12" />
+                  <circle cx="356" cy="9" r="5" fill="var(--accent)" />
+                </svg>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-category">Growth &amp; SEO</span>
+                <span>Kazi Kitchen &middot; 4 Months</span>
+              </div>
+              <h3 class="work-title">YouTube Channel Growth System</h3>
+              <p class="work-desc">
+                Rebuilt title architecture, keyword clustering, custom thumbnail visual hierarchy, and retention
+                packaging to take a small-business culinary channel from invisible to compounding organic search.
+              </p>
+              <div class="work-outcome">
+                <span><strong>9&times; subscriber growth</strong> &middot; +16,000 net</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Growth Case Study 2: TrendWear BD -->
+          <button
+            type="button"
+            class="work-card reveal"
+            data-category="growth"
+            data-project-id="trendwear"
+            id="card-trendwear"
+            style="view-transition-name: card-trendwear;"
+          >
+            <div class="work-media">
+              <div class="work-editorial-graphic" data-tone="forest" aria-hidden="true">
+                <div>
+                  <span class="mono" style="font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--forest);">Organic Social &middot; Apparel</span>
+                  <div class="graphic-kpi">+430%</div>
+                  <div class="graphic-kpi-label">Instagram audience growth in 90 days</div>
+                </div>
+                <svg class="graphic-sparkline" viewBox="0 0 360 92" fill="none">
+                  <path d="M0 78 C55 72, 95 68, 145 55 C205 39, 275 28, 360 10" stroke="var(--forest)" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M0 78 C55 72, 95 68, 145 55 C205 39, 275 28, 360 10 L360 92 L0 92 Z" fill="var(--forest)" fill-opacity="0.14" />
+                  <circle cx="356" cy="11" r="5" fill="var(--forest)" />
+                </svg>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-category">Growth &amp; SEO</span>
+                <span>TrendWear BD &middot; 3 Months</span>
+              </div>
+              <h3 class="work-title">Organic Reel &amp; Community Engine</h3>
+              <p class="work-desc">
+                Designed a cohesive short-form reel cadence, visual branding templates, and intent-led hashtag
+                taxonomy that sustained 15%+ engagement while multiplying organic reach without ad waste.
+              </p>
+              <div class="work-outcome">
+                <span><strong>15%+ engagement</strong> &middot; 4.3&times; lift</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Growth Case Study 3: FitZone App -->
+          <button
+            type="button"
+            class="work-card reveal"
+            data-category="growth"
+            data-project-id="fitzone"
+            id="card-fitzone"
+            style="view-transition-name: card-fitzone; --reveal-delay: 60ms;"
+          >
+            <div class="work-media">
+              <div class="work-editorial-graphic" data-tone="terracotta" aria-hidden="true">
+                <div>
+                  <span class="mono" style="font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);">Email Funnel &middot; App Launch</span>
+                  <div class="graphic-kpi">1,200</div>
+                  <div class="graphic-kpi-label">Pre-launch sign-ups in 14 days</div>
+                </div>
+                <svg class="graphic-sparkline" viewBox="0 0 360 92" fill="none">
+                  <path d="M0 82 C60 72, 120 56, 180 42 C240 28, 300 17, 360 8" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M0 82 C60 72, 120 56, 180 42 C240 28, 300 17, 360 8 L360 92 L0 92 Z" fill="var(--accent)" fill-opacity="0.12" />
+                  <circle cx="356" cy="9" r="5" fill="var(--accent)" />
+                </svg>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta">
+                <span class="work-category">Growth &amp; SEO</span>
+                <span>FitZone App &middot; 2 Weeks</span>
+              </div>
+              <h3 class="work-title">Pre-Launch Email Nurture Funnel</h3>
+              <p class="work-desc">
+                Crafted a crisp teaser-to-waitlist email sequence focused on clear value framing and timely social
+                proof, delivering a 38% open rate and 22% click-through rate.
+              </p>
+              <div class="work-outcome">
+                <span><strong>38% open rate</strong> &middot; 22% CTR</span>
+                <span class="work-arrow" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Growth Lab -->
+    <section class="section section-alt section-bordered" id="growth" aria-labelledby="growth-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">02 &mdash; Interactive Growth Lab</span>
+            <h2 class="section-title" id="growth-heading">
+              Scrub through real <span class="serif-italic">campaign</span> momentum.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Switch between three documented marketing engagements and hover or tap across the trajectory to
+            inspect the exact tactic behind each inflection point.
+          </p>
+        </div>
+
+        <div class="growth-lab reveal" style="--reveal-delay: 80ms;">
+          <div>
+            <div class="campaign-list" role="tablist" aria-label="Growth case studies">
+              <button
+                type="button"
+                class="campaign-btn"
+                role="tab"
+                id="tab-kazi"
+                aria-selected="true"
+                aria-controls="growth-chart-panel"
+                data-campaign="kazi"
+              >
+                <span class="campaign-num">01</span>
+                <span>
+                  <span class="campaign-name">Kazi Kitchen</span>
+                  <span class="campaign-channel">YouTube SEO &amp; Packaging &middot; USA</span>
+                </span>
+                <span class="campaign-result">18K subs</span>
+              </button>
+
+              <button
+                type="button"
+                class="campaign-btn"
+                role="tab"
+                id="tab-trendwear"
+                aria-selected="false"
+                aria-controls="growth-chart-panel"
+                data-campaign="trendwear"
+              >
+                <span class="campaign-num">02</span>
+                <span>
+                  <span class="campaign-name">TrendWear BD</span>
+                  <span class="campaign-channel">Instagram Reels &amp; Brand Cadence</span>
+                </span>
+                <span class="campaign-result">+430%</span>
+              </button>
+
+              <button
+                type="button"
+                class="campaign-btn"
+                role="tab"
+                id="tab-fitzone"
+                aria-selected="false"
+                aria-controls="growth-chart-panel"
+                data-campaign="fitzone"
+              >
+                <span class="campaign-num">03</span>
+                <span>
+                  <span class="campaign-name">FitZone App</span>
+                  <span class="campaign-channel">Pre-Launch Email Funnel</span>
+                </span>
+                <span class="campaign-result">1,200 leads</span>
+              </button>
+            </div>
+
+            <div class="growth-summary" id="growth-summary" aria-live="polite">
+              <p id="growth-summary-text"></p>
+              <div class="summary-stats" id="growth-summary-stats"></div>
+            </div>
+          </div>
+
+          <div class="chart-panel" role="tabpanel" id="growth-chart-panel" aria-labelledby="tab-kazi">
+            <div class="chart-header">
+              <div>
+                <div class="chart-readout-value" id="chart-readout-value">18,000</div>
+                <div class="chart-readout-label" id="chart-readout-label">Total Subscribers</div>
+              </div>
+              <div class="chart-milestone-note">
+                <div class="chart-milestone-period" id="chart-milestone-period">Month 4</div>
+                <div class="chart-milestone-desc" id="chart-milestone-desc">Compounding search &amp; suggested flywheel</div>
+              </div>
+            </div>
+
+            <div
+              class="chart-stage"
+              id="chart-stage"
+              tabindex="0"
+              role="slider"
+              aria-label="Campaign timeline scrubber"
+              aria-valuemin="0"
+              aria-valuemax="4"
+              aria-valuenow="4"
+            >
+              <svg id="growth-svg" viewBox="0 0 640 340" aria-hidden="true">
+                <defs>
+                  <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.26" />
+                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <g id="chart-grid"></g>
+                <path id="chart-area" class="chart-area" fill="url(#area-grad)" d="" />
+                <path id="chart-line" class="chart-line" d="" />
+                <line id="chart-cursor-line" class="chart-cursor-line" x1="0" y1="20" x2="0" y2="292" />
+                <g id="chart-points"></g>
+                <g id="chart-x-labels"></g>
+              </svg>
+            </div>
+
+            <div class="chart-hint">
+              <span>Move pointer or use arrow keys to inspect milestones</span>
+              <span class="mono" id="chart-curve-tag">Growth Curve</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="section section-bordered" id="capabilities" aria-labelledby="capabilities-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">03 &mdash; Capabilities</span>
+            <h2 class="section-title" id="capabilities-heading">
+              Where strategy meets <span class="serif-italic">execution</span>.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Most campaigns stop at slides; most builds ignore distribution. I work across both so your product
+            looks sharp, performs fast, and actually reaches the audience it was built for.
+          </p>
+        </div>
+
+        <div class="capabilities-list reveal" style="--reveal-delay: 80ms;">
+          <details class="cap-item" open>
+            <summary class="cap-summary">
+              <span class="cap-num">01</span>
+              <span class="cap-title">Digital Growth &amp; Video SEO</span>
+              <span class="cap-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="cap-panel">
+              <span></span>
+              <p>
+                Search-first YouTube optimization, retention-driven packaging, organic Instagram growth systems,
+                and targeted email launch sequences built to convert curiosity into loyal communities.
+              </p>
+              <ul class="cap-deliverables">
+                <li>Video SEO Audits</li>
+                <li>Keyword Architecture</li>
+                <li>Email Funnels</li>
+                <li>Reels Strategy</li>
+                <li>ROI Reporting</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="cap-item">
+            <summary class="cap-summary">
+              <span class="cap-num">02</span>
+              <span class="cap-title">Web &amp; Mobile Engineering</span>
+              <span class="cap-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="cap-panel">
+              <span></span>
+              <p>
+                Clean, responsive interfaces and offline-first mobile applications shipped with modern TypeScript,
+                React, React Native / Expo, Vite, and accessible HTML/CSS &mdash; prioritizing speed and craft.
+              </p>
+              <ul class="cap-deliverables">
+                <li>React Native &amp; Expo</li>
+                <li>TypeScript</li>
+                <li>React &amp; Vite</li>
+                <li>Motion Choreography</li>
+                <li>Responsive Systems</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="cap-item">
+            <summary class="cap-summary">
+              <span class="cap-num">03</span>
+              <span class="cap-title">Visual &amp; Brand Design</span>
+              <span class="cap-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="cap-panel">
+              <span></span>
+              <p>
+                Cohesive brand identities, high-CTR thumbnail systems, editorial layouts, and typography-forward
+                visual assets crafted with Adobe Photoshop, Illustrator, and careful attention to hierarchy.
+              </p>
+              <ul class="cap-deliverables">
+                <li>Adobe Photoshop</li>
+                <li>Adobe Illustrator</li>
+                <li>Brand Systems</li>
+                <li>Editorial Layouts</li>
+                <li>Thumbnail Art</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="cap-item">
+            <summary class="cap-summary">
+              <span class="cap-num">04</span>
+              <span class="cap-title">Analytics &amp; Strategic Thinking</span>
+              <span class="cap-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="cap-panel">
+              <span></span>
+              <p>
+                Microsoft Excel certified modeling paired with University of Dhaka marketing fundamentals. I break
+                ambiguous growth challenges into testable hypotheses, clear KPIs, and repeatable operating systems.
+              </p>
+              <ul class="cap-deliverables">
+                <li>KPI Dashboards</li>
+                <li>Excel Modeling</li>
+                <li>A/B Hypotheses</li>
+                <li>Funnel Diagnostics</li>
+                <li>Audience Research</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Voices -->
+    <section class="section section-alt section-bordered" id="testimonials" aria-labelledby="voices-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">04 &mdash; Client Voices</span>
+            <h2 class="section-title" id="voices-heading">
+              Kind words from <span class="serif-italic">collaborators</span>.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Reflections from founders, creators, and teams who partnered on channel growth, email funnels, and
+            consistent brand execution.
+          </p>
+        </div>
+
+        <div class="quotes-grid">
+          <figure class="quote-card reveal">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <blockquote class="quote-text">
+              Ak&rsquo;s YouTube strategies took my channel from invisible to viral. He&rsquo;s professional,
+              insightful, and always delivers real results.
+            </blockquote>
+            <figcaption class="quote-author">
+              <span class="quote-name">Samantha Lee</span>
+              <span class="quote-role">Video Growth Client</span>
+            </figcaption>
+          </figure>
+
+          <figure class="quote-card reveal" style="--reveal-delay: 80ms;">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <blockquote class="quote-text">
+              Ak designed our email funnel and the response was phenomenal. He really understands how to connect
+              with audiences in a meaningful way.
+            </blockquote>
+            <figcaption class="quote-author">
+              <span class="quote-name">James Carter</span>
+              <span class="quote-role">Launch Funnel Client</span>
+            </figcaption>
+          </figure>
+
+          <figure class="quote-card reveal">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <blockquote class="quote-text">
+              From the first week, I noticed a big difference in how my social media looked and performed. Ak is
+              committed and super reliable.
+            </blockquote>
+            <figcaption class="quote-author">
+              <span class="quote-name">Anthony Davis</span>
+              <span class="quote-role">Social Media Client</span>
+            </figcaption>
+          </figure>
+
+          <figure class="quote-card reveal" style="--reveal-delay: 80ms;">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+            <blockquote class="quote-text">
+              Working with Ak has been a smooth and result-driven experience. He brings clarity, strategy, and
+              confidence to every project.
+            </blockquote>
+            <figcaption class="quote-author">
+              <span class="quote-name">Natalie Brooks</span>
+              <span class="quote-role">Brand Strategy Client</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Honors -->
+    <section class="section section-bordered" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-index">05 &mdash; About</span>
+            <h2 class="section-title" id="about-heading">
+              Think like a <span class="serif-italic">strategist</span>, build like a maker.
+            </h2>
+          </div>
+          <p class="section-intro">
+            Rooted in Dhaka, studying Marketing at the University of Dhaka, and endlessly curious about how
+            great storytelling and calm engineering compound together.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <figure class="studio-frame reveal">
+            <img
+              src="assets/studio-desk.jpg"
+              alt="Sunlit minimalist desk with a walnut chess knight, a ceramic Rubik-inspired cube in terracotta and sage tones, a linen journal, and an espresso cup"
+              width="864"
+              height="1152"
+            />
+            <figcaption class="studio-caption">
+              <span>Quiet focus &mdash; Chess &amp; Cubing</span>
+              <span>23.73&deg; N, 90.39&deg; E</span>
+            </figcaption>
+          </figure>
+
+          <div class="about-copy reveal" style="--reveal-delay: 90ms;">
+            <p class="about-lead">
+              Whether I&rsquo;m scaling an organic YouTube channel or shipping an offline library of 297 classic
+              Bengali books, I care about systems that feel effortless to use and built to last.
+            </p>
+            <p>
+              I started in digital marketing &mdash; studying how titles, thumbnails, timing, and narrative earn
+              attention honestly. Along the way, I fell in love with building the actual interfaces behind the
+              growth: from interactive learning portals and e-commerce prototypes to <strong>পাঠশালা (Pathshala)</strong>,
+              a full Expo &amp; React Native literary reader crafted for uninterrupted Bengali reading.
+            </p>
+            <p>
+              Away from the screen, you&rsquo;ll probably find me tending a lemon tree, solving a Rubik&rsquo;s
+              cube against the clock, studying chess tactics, or reading books on strategy and motivation.
+            </p>
+
+            <div class="honors-list" aria-label="Recognition and milestones">
+              <div class="honor-row">
+                <span class="honor-year">2026</span>
+                <div>
+                  <span class="honor-title">Pathshala v1 Open-Source Release</span>
+                  <span class="honor-detail">Shipped 297 offline Bengali classic works &amp; 9,278 chapters on Android &amp; iOS</span>
+                </div>
+              </div>
+              <div class="honor-row">
+                <span class="honor-year">2023</span>
+                <div>
+                  <span class="honor-title">Dean&rsquo;s List Award</span>
+                  <span class="honor-detail">Recognized for outstanding academic performance at the University of Dhaka</span>
+                </div>
+              </div>
+              <div class="honor-row">
+                <span class="honor-year">2022</span>
+                <div>
+                  <span class="honor-title">National Accounting Olympiad Finalist</span>
+                  <span class="honor-detail">Reached the national finals for analytical &amp; quantitative problem solving</span>
+                </div>
+              </div>
+              <div class="honor-row">
+                <span class="honor-year">2021</span>
+                <div>
+                  <span class="honor-title">Microsoft Excel Specialist</span>
+                  <span class="honor-detail">Certified in structured data modeling, analysis, and reporting workflows</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt section-bordered" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <span class="section-index">06 &mdash; Contact</span>
+            <h2 class="contact-headline" id="contact-heading">
+              Let&rsquo;s build something <span class="serif-italic">memorable</span>.
+            </h2>
+            <p class="section-intro">
+              Available for digital growth strategy, YouTube &amp; social campaigns, brand visuals, and clean
+              frontend or mobile builds. Reach out directly or send a quick project brief.
+            </p>
+
+            <div class="contact-channels">
+              <div class="channel-row">
+                <div>
+                  <span class="channel-label">Email</span>
+                  <a href="mailto:s-30-2023612527@mkt.du.ac.bd" class="channel-value" id="direct-email-link">
+                    s-30-2023612527@mkt.du.ac.bd
+                  </a>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="copy-email-btn">
+                  Copy
+                </button>
+              </div>
+
+              <div class="channel-row">
+                <div>
+                  <span class="channel-label">GitHub</span>
+                  <a href="https://github.com/Azad-DU" target="_blank" rel="noopener noreferrer" class="channel-value">
+                    github.com/Azad-DU
+                  </a>
+                </div>
+                <a href="https://github.com/Azad-DU" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  Visit
+                  <svg class="arrow-up-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+
+              <div class="channel-row">
+                <div>
+                  <span class="channel-label">Website</span>
+                  <a href="https://www.akazad.qzz.io" target="_blank" rel="noopener noreferrer" class="channel-value">
+                    www.akazad.qzz.io
+                  </a>
+                </div>
+                <a href="https://www.akazad.qzz.io" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
+                  Open
+                  <svg class="arrow-up-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="contact-form" novalidate style="--reveal-delay: 90ms;">
+            <div class="form-field">
+              <label for="sender-name">Your name</label>
+              <input type="text" id="sender-name" name="name" placeholder="e.g. Nadia Rahman" required autocomplete="name" />
+            </div>
+
+            <div class="form-field">
+              <label for="sender-email">Email address</label>
+              <input type="email" id="sender-email" name="email" placeholder="you@company.com" required autocomplete="email" />
+            </div>
+
+            <div class="form-field">
+              <label for="project-type">What are we working on?</label>
+              <select id="project-type" name="topic">
+                <option value="Digital Growth & SEO">Digital Growth &amp; Video SEO</option>
+                <option value="Web / Mobile Product">Web or Mobile Product Build</option>
+                <option value="Brand & Visual Design">Brand &amp; Visual Design</option>
+                <option value="General Collaboration">General Collaboration</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="sender-message">Project note</label>
+              <textarea id="sender-message" name="message" placeholder="Share a bit about your goals, timeline, or idea..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary magnetic" id="contact-submit-btn">
+              <span>Draft email message</span>
+              <svg class="arrow-right" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </button>
+
+            <p class="form-note">Opens your email client pre-filled with your brief &mdash; no data is stored on a third-party server.</p>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="footer-year">2026</span> Ak Azad. Crafted with calm motion &amp; modern web standards.</span>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="https://github.com/Azad-DU" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Azad-DU/pathshala" target="_blank" rel="noopener noreferrer">Pathshala</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal Dialog -->
+  <dialog class="case-modal" id="case-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="modal-topbar">
+      <span class="mono" style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-subtle);" id="modal-index">Case Study 01 / 06</span>
+      <button type="button" class="icon-btn" id="modal-close" aria-label="Close case study">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-scroll" id="modal-scroll">
+      <div class="modal-hero-media" id="modal-hero-media"></div>
+      <div class="modal-content">
+        <span class="work-category mono" style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em;" id="modal-category"></span>
+        <h1 class="modal-title" id="modal-title"></h1>
+        <p class="modal-subtitle" id="modal-subtitle"></p>
+
+        <div class="modal-specs" id="modal-specs"></div>
+
+        <div class="modal-sections">
+          <div>
+            <h2>Challenge</h2>
+            <p id="modal-challenge"></p>
+          </div>
+          <div>
+            <h2>Approach &amp; Execution</h2>
+            <p id="modal-approach"></p>
+          </div>
+        </div>
+
+        <div class="modal-highlights">
+          <h2>Key Outcomes &amp; Highlights</h2>
+          <ul id="modal-highlights-list"></ul>
+        </div>
+
+        <div class="modal-footer">
+          <a href="#" class="btn btn-primary btn-sm" id="modal-primary-cta" target="_blank" rel="noopener noreferrer">
+            <span id="modal-primary-cta-label">View repository</span>
+            <svg class="arrow-up-right" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+          </a>
+          <div class="modal-nav-group">
+            <button type="button" class="btn btn-secondary btn-sm" id="modal-prev">Previous</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="modal-next">Next</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Accessible toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
